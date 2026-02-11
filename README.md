@@ -15,11 +15,15 @@ make run-registry
 //launch the server
 make run-server
 
+// in a different terminal 
+
 // launch the client with an exemple name "Ahmedna"
 make run-client NAME=Ahmedna
 
 //if you launch the client without a name, it will be given the name "anonymous"
 make run-client
+
+// to run more then one client at a time you must run the client launch command in a new terminal each time
 
 
 // to leave a chat you must type the message : "quit" or "exit" or "leave"
