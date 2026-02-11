@@ -1,37 +1,84 @@
+# Project README
 
-To compile and run the project you need at least a java version 17
+## Requirements
 
+- Java **17** or higher
 
-// to compile both client and server side files *
+---
+
+## Compilation
+
+To compile both **client** and **server**:
+
+```bash
 make compile-all
+```
 
+*There are targets to compile only the client or only the server depending on your needs.*
 
-
-// you must launch the registery before launching the server
-// launch the registery
-make run-registry
-
-// you must launch the server before launching any clients
-//launch the server
-make run-server
-
-// in a different terminal 
-
-// launch the client with an exemple name "Ahmedna"
-make run-client NAME=Ahmedna
-
-//if you launch the client without a name, it will be given the name "anonymous"
-make run-client
-
-// to run more then one client at a time you must run the client launch command in a new terminal each time
-
-
-// to leave a chat you must type the message : "quit" or "exit" or "leave"
-
-
-
-// * : there are targets to compile only the client or only the server depending on your needs
-// to compile only client side files
+### Compile only the client
+```bash
 make compile-client
-// to compile only client side files
+```
+
+### Compile only the server
+```bash
 make compile-server
+```
+
+---
+
+## Running the Application
+
+**Important:** Components must be launched in the correct order.
+
+### 1. Launch the Registry
+You must launch the registry **before** launching the server:
+
+```bash
+make run-registry
+```
+
+---
+
+### 2. Launch the Server
+You must launch the server **before** launching any clients:
+
+```bash
+make run-server
+```
+
+---
+
+### 3. Launch the Client
+Run this in a **different terminal**.
+
+With a custom name (example: `Ahmedna`):
+
+```bash
+make run-client NAME=Ahmedna
+```
+
+Without a name, the client will be named **`anonymous`** by default:
+
+```bash
+make run-client
+```
+
+---
+
+## Multiple Clients
+
+To run more than one client, open a **new terminal** for each client and launch the client command again.
+
+---
+
+## Leaving the Chat
+
+To leave the chat, type one of the following messages:
+
+- `quit`
+- `exit`
+- `leave`
+
+---
