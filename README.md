@@ -21,6 +21,11 @@ make compile-all
 make compile-client
 ```
 
+### Compile only the GUI client
+```bash
+make compile-GUIclient
+```
+
 ### Compile only the server
 ```bash
 make compile-server
@@ -67,6 +72,24 @@ make run-client
 
 ---
 
+### 4. Launch the GUI Client
+
+With a custom name (example: `Yousra`):
+
+```bash
+make run-GUIclient GUINAME=Yousra
+```
+
+Without a name, the client will be named **`anonymous`** by default:
+
+```bash
+make run-GUIclient
+```
+
+---
+
+
+
 ## Multiple Clients
 
 To run more than one client, open a **new terminal** for each client and launch the client command again.
@@ -75,7 +98,7 @@ To run more than one client, open a **new terminal** for each client and launch 
 
 ## Leaving the Chat
 
-To leave the chat, type one of the following messages:
+To leave the chat(terminal interface), type one of the following messages:
 
 - `quit`
 - `exit`

@@ -10,6 +10,7 @@ JAR=jar
 RMIREGISTRY=rmiregistry
 
 NAME = anonymous
+NAMEGUI = anonymous
 
 dirs:
 	mkdir -p $(SERVER_CLASSES) $(CLIENT_CLASSES) $(LIB)
@@ -29,7 +30,11 @@ compile-client: compile-interfaces
 	$(JAVAC) -d $(CLIENT_CLASSES) -cp $(LIB)/Chat.jar \
 		$(SRC)/ChatterImpl.java $(SRC)/ChatClient.java
 
-compile-all: compile-server compile-client
+compile-GUIclient: compile-interfaces
+	$(JAVAC) -d $(CLIENT_CLASSES) -cp $(LIB)/Chat.jar \
+		$(SRC)/ChatterGUIImpl.java $(SRC)/ChatGUIClient.java
+
+compile-all: compile-server compile-client compile-GUIclient
 
 run-registry:
 	$(RMIREGISTRY) $(PORT) \
@@ -42,6 +47,10 @@ run-server:
 run-client:
 	$(JAVA) -cp .:$(CLIENT_CLASSES):$(LIB)/Chat.jar \
 	$(SRC).ChatClient localhost $(PORT) "$(NAME)"
+
+run-GUIclient:
+	$(JAVA) -cp .:$(CLIENT_CLASSES):$(LIB)/Chat.jar \
+	$(SRC).ChatGUIClient localhost $(PORT) "$(NAMEGUI)"
 
 clean:
 	rm -rf $(SERVER_CLASSES) $(CLIENT_CLASSES) $(LIB) chat_history.txt
